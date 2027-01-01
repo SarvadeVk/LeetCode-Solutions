@@ -264,7 +264,7 @@ Compute the moving average of how much the customer paid in a seven days window 
 
 Return the result table ordered by visited_on in ascending order.
 
-*/
+
 Create table Customer(
 Customer_id Int,
 Name Varchar(30),
@@ -285,6 +285,7 @@ VALUES
 (9, 'Jaze',    '2019-01-09', 110),
 (1, 'Jhon',    '2019-01-10', 130),
 (3, 'Jade',    '2019-01-10', 150);
+*/
 
 with daily_total as(
     select visited_on, SUM(amount) as total
@@ -373,6 +374,8 @@ case when rn%2 = 1 and rn < (select count (*) from seat)
         then id-1
 else id
 end as id, student from cte order by id
+
+-- OR --
 
 select case when s1.id%2 = 1 then ISNULL(s2.id,s1.id)
         else s3.id 
